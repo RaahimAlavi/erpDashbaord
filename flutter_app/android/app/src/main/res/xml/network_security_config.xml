@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 9 (API 28+) blocks cleartext HTTP by default. The dev backend runs
+  on plain http://, which is why login failed with a connection error.
+
+  base-config permits cleartext generally because a physical test device can
+  sit on any LAN IP (192.168.x.x, 172.20.x.x, ...) and Android's <domain>
+  rules match hostnames, not IP ranges - so there is no way to whitelist
+  "my laptop on the office Wi-Fi" precisely.
+
+  BEFORE PRODUCTION: serve the API over HTTPS, then either delete this file
+  and the android:networkSecurityConfig line in AndroidManifest.xml, or flip
+  cleartextTrafficPermitted to "false" and keep only the domain-config below.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <!-- Explicitly documents the hosts this app is expected to talk to in dev. -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <!-- Android emulator alias for the host machine's loopback -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- Genymotion equivalent -->
+        <domain includeSubdomains="false">10.0.3.2</domain>
+    </domain-config>
+</network-security-config>

@@ -1,0 +1,21 @@
+# Node
+node_modules/
+**/node_modules/
+
+# Environment files
+!.env.example
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+config.bat
